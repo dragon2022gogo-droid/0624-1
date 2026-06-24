@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IMTS 2026 台灣參展商目錄 | Premium Marketing Page</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Montserrat:wght@700;900&display=swap');
+
+        :root {
+            /* 明亮天藍色系 */
+            --sky-dark: #0277BD;
+            --sky-main: #039BE5;
+            --sky-light: #81D4FA;
+            --sky-pale: #E1F5FE;
+            --text-dark: #014361;
+            --text-muted: #546E7A;
+            
+            /* 液態玻璃材質設定 */
+            --glass-bg: rgba(255, 255, 255, 0.45);
+            --glass-border: rgba(255, 255, 255, 0.8);
+            --glass-highlight: inset 0 0 20px rgba(255, 255, 255, 0.5);
+            --glass-shadow: 0 8px 32px rgba(3, 155, 229, 0.15);
+        }
+
+        /* 平滑滾動與導覽列預留空間 */
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 90px;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+            color: var(--text-dark);
+            overflow-x: hidden;
+            /* 液態水波漸層背景 */
+            background: linear-gradient(-45deg, #E1F5FE, #B3E5FC, #81D4FA, #E1F5FE);
+            background-size: 400% 400%;
+            animation: liquidSky 15s ease infinite;
+            position: relative;
+        }
+
+        @keyframes liquidSky {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* ----- 全局：芝加哥天際線背景底圖 ----- */
+        .skyline-bg {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 40vh; 
+            background-image: url('https://upload.wikimedia.org/wikipedia/commons/4/4f/Chicago_skyline_silhouette.svg');
+            background-repeat: no-repeat;
+            background-position: center bottom;
+            background-size: 100vw auto; 
+            filter: invert(47%) sepia(94%) saturate(1682%) hue-rotate(167deg) brightness(98%) contrast(96%) opacity(0.12);
+            z-index: 0; 
+            pointer-events: none; 
+        }
+
+        /* ----- 頂部導覽列 (Navbar) ----- */
+        .glass-nav {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            height: 70px;
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.6);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 50px;
+            z-index: 1000;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.05);
+        }
+        .nav-logo {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 22px;
+            font-weight: 900;
+            color: var(--sky-dark);
+            text-decoration: none;
+            letter-spacing: 1px;
+        }
+        .nav-links {
+            display: flex;
+            align-items: center;
+        }
+        .nav-links > a, .dropdown {
+            margin-left: 35px;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: color 0.3s;
+        }
+        .nav-links a:hover {
+            color: var(--sky-main);
+        }
+
+        /* 🌟 下拉式選單 (Dropdown) 特效 */
+        .dropdown {
+            position: relative;
+            display: inline-block;
+        }
+        .dropdown .dropbtn {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+        }
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            margin-top: 20px;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            border-radius: 12px;
+            box-shadow: 0 8px 32px rgba(3, 155, 229, 0.15);
+            min-width: 280px;
+            z-index: 1000;
+            padding: 10px 0;
+        }
+        .dropdown::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 20px;
+            bottom: -20px;
+            left: 0;
+        }
+        .dropdown:hover .dropdown-content {
+            display: block;
+            animation: dropFadeIn 0.3s forwards;
+        }
+        @keyframes dropFadeIn {
+            from { opacity: 0; transform: translate(-50%, 10px); }
+            to { opacity: 1; transform: translate(-50%, 0); }
+        }
+        .dropdown-content a {
+            margin-left: 0 !important;
+            display: block;
+            padding: 15px 25px;
+            font-size: 14px !important;
+            text-transform: none !important;
+            color: var(--text-dark) !important;
+            text-align: center;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        .dropdown-content a:hover {
+            background: rgba(3, 155, 229, 0.1);
+            color: var(--sky-main) !important;
+        }
+
+        /* ----- 頂部 Hero Banner ----- */
+        .hero-banner {
+            width: 100%;
+            height: 45vh;
+            min-height: 350px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            box-shadow: 0 4px 30px rgba(2, 119, 189, 0.2);
+            z-index: 10;
+            margin-top: 70px; /* 避開導覽列 */
+        }
+        .hero-banner::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(to bottom, rgba(3,155,229,0.3) 0%, rgba(2,119,189,0.7) 100%);
+            z-index: 1;
+        }
+        .hero-banner img {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 0;
+        }
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            padding: 40px 60px;
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+        .hero-content h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 48px;
+            margin: 0 0 10px 0;
+            color: #FFFFFF;
+            letter-spacing: 2px;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+        .hero-content p {
+            font-size: 16px;
+            letter-spacing: 2px;
+            color: #E1F5FE;
+            margin: 0;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        /* ----- 內容區塊 ----- */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto 60px;
+            padding: 0 20px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .section-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 30px;
+            padding-bottom: 15px;
+            margin-bottom: 40px;
+            margin-top: 60px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            position: relative;
+            font-weight: 900;
+            background: linear-gradient(90deg, var(--sky-dark), var(--sky-main), #81D4FA, var(--sky-dark));
+            background-size: 300% 100%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: textGradientFlow 6s ease-in-out infinite;
+        }
+
+        @keyframes textGradientFlow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0;
+            width: 100%; height: 2px;
+            background: rgba(3, 155, 229, 0.2);
+        }
+        .section-title::before {
+            content: '';
+            position: absolute;
+            bottom: -1px; left: 0;
+            width: 150px; height: 4px;
+            background: linear-gradient(90deg, transparent, var(--sky-main), transparent);
+            border-radius: 2px;
+            z-index: 1;
+            animation: scanline 4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+        }
+
+        @keyframes scanline {
+            0% { left: 0; opacity: 0; }
+            10% { opacity: 1; }
+            50% { left: calc(100% - 150px); }
+            90% { opacity: 1; }
+            100% { left: 0; opacity: 0; }
+        }
+
+        /* ----- 行銷文字資訊面板 ----- */
+        .info-panel {
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 40px 50px;
+            box-shadow: var(--glass-shadow);
+            color: var(--text-dark);
+            font-size: 18px;
+            line-height: 1.8;
+            position: relative;
+            overflow: hidden;
+        }
+        .info-panel::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 6px; height: 100%;
+            background: var(--sky-main);
+        }
+
+        /* ----- Venue Map 特殊排版 ----- */
+        .venue-panel {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+            padding: 40px 50px;
+        }
+        .venue-text {
+            flex: 1;
+        }
+        .venue-map {
+            flex: 1;
+            width: 100%;
+            height: 320px;
+        }
+        .venue-map iframe {
+            width: 100%;
+            height: 100%;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        /* ----- TAITRA 專屬排版 (臺北天際線底圖) ----- */
+        .taitra-panel {
+            position: relative;
+        }
+        .taitra-skyline {
+            position: absolute;
+            bottom: 0; right: 0;
+            width: 100%; height: 100%;
+            /* 載入臺北101城市建築相片轉線稿效果 */
+            background-image: url('https://images.unsplash.com/photo-1558000143-a612502755e1?auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center bottom;
+            opacity: 0.15;
+            filter: grayscale(100%) contrast(150%) sepia(100%) hue-rotate(170deg);
+            z-index: 0;
+            pointer-events: none;
+            /* 漸層遮罩：讓左半部透明，右半部顯示臺北建築 */
+            -webkit-mask-image: linear-gradient(to right, rgba(0,0,0,0) 0%, rgba(0,0,0,1) 50%);
+            mask-image: linear-gradient(to right, rgba(0,0,0,0) 0%, rgba(0,0,0,1) 50%);
+        }
+        .taitra-content {
+            position: relative;
+            z-index: 1;
+            max-width: 60%; /* 文字只佔左側，避免蓋住右側臺北天際線 */
+        }
+
+        /* 按鈕設計 */
+        .btn-primary, .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            padding: 14px 30px;
+            margin: 20px 15px 0 0;
+            border-radius: 30px;
+            font-weight: 700;
+            text-decoration: none;
+            font-size: 15px;
+            transition: all 0.3s ease;
+        }
+        .btn-primary {
+            background: var(--sky-main);
+            color: #FFF;
+            box-shadow: 0 4px 15px rgba(3, 155, 229, 0.4);
+        }
+        .btn-primary:hover {
+            background: var(--sky-dark);
+            transform: translateY(-3px);
+            color: #FFF;
+        }
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.8);
+            color: var(--sky-dark);
+            border: 1px solid var(--sky-main);
+        }
+        .btn-secondary:hover {
+            background: var(--sky-pale);
+            transform: translateY(-3px);
+        }
+        .btn-primary i, .btn-secondary i { margin-right: 8px; }
+
+        /* 置中的 View More 區域 */
+        .view-more-container {
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        /* ----- 網格佈局：一行4個 ----- */
+        .vendor-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+        }
+
+        .card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--glass-highlight), var(--glass-shadow);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            opacity: 0;
+            transform: translateY(40px);
+            animation: fadeInUp 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        @keyframes fadeInUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--glass-highlight), 0 15px 45px rgba(3, 155, 229, 0.25);
+            background: rgba(255, 255, 255, 0.65);
+        }
+
+        .card-header {
+            padding: 25px 25px 20px;
+            position: relative;
+            border-bottom: 1px solid rgba(3, 155, 229, 0.1);
+        }
+        .card-header::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 40px; height: 4px;
+            background: var(--sky-main);
+            border-bottom-right-radius: 4px;
+        }
+        
+        .company-name {
+            font-size: 20px;
+            font-weight: 800;
+            margin: 0;
+            line-height: 1.2;
+            letter-spacing: 0.5px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            background: linear-gradient(90deg, var(--sky-dark), var(--sky-main), #81D4FA, var(--sky-dark));
+            background-size: 300% 100%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: textGradientFlow 4s ease-in-out infinite; 
+        }
+        
+        .company-suffix {
+            color: var(--text-muted);
+            font-size: 10px;
+            margin: 6px 0 0 0;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .card-img-container {
+            width: 100%;
+            height: 240px;
+            overflow: hidden;
+            position: relative;
+        }
+        .card-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 1s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .card:hover .card-img { transform: scale(1.08) rotate(1deg); }
+
+        .card-body {
+            padding: 25px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .product-title {
+            color: var(--text-dark);
+            font-size: 15px;
+            font-weight: 600;
+            margin: 0;
+            line-height: 1.6;
+            letter-spacing: 0.5px;
+            border-left: 3px solid rgba(3, 155, 229, 0.2);
+            padding-left: 12px;
+            transition: border-color 0.3s;
+        }
+        .card:hover .product-title { border-left-color: var(--sky-main); }
+
+        .card-footer {
+            display: flex;
+            height: 70px;
+            border-top: 1px solid rgba(255,255,255,0.6);
+            background: rgba(255, 255, 255, 0.3);
+        }
+        .footer-left, .footer-mid {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 0 20px;
+            border-right: 1px solid rgba(255,255,255,0.6);
+        }
+        .footer-left { width: 45%; }
+        .footer-mid { width: 35%; }
+        
+        .footer-label {
+            font-size: 9px;
+            color: var(--text-muted);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 4px;
+            font-weight: 600;
+        }
+        .footer-value {
+            font-size: 16px;
+            color: var(--sky-dark);
+            font-weight: 800;
+            font-family: 'Montserrat', sans-serif;
+            white-space: nowrap;
+        }
+        
+        .footer-right {
+            width: 20%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: transparent;
+            transition: background 0.3s;
+        }
+        .card:hover .footer-right { background: rgba(3, 155, 229, 0.1); }
+        .view-btn {
+            text-decoration: none;
+            color: var(--sky-main);
+            font-size: 18px;
+            transition: transform 0.3s ease;
+            width: 34px;
+            height: 34px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #FFFFFF;
+            border-radius: 50%;
+            box-shadow: 0 2px 8px rgba(3,155,229,0.2);
+        }
+        .card:hover .view-btn {
+            transform: translateX(5px);
+            background: var(--sky-main);
+            color: #FFFFFF;
+        }
+
+        /* ----- 頁尾 Footer ----- */
+        .glass-footer {
+            text-align: center;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            border-top: 1px solid rgba(255, 255, 255, 0.5);
+            color: var(--text-muted);
+            font-size: 14px;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* 響應式調整 */
+        @media (max-width: 1200px) { .vendor-grid { grid-template-columns: repeat(3, 1fr); } }
+        @media (max-width: 900px) { 
+            .vendor-grid { grid-template-columns: repeat(2, 1fr); } 
+            .venue-panel { flex-direction: column; text-align: center; }
+            .taitra-content { max-width: 100%; }
+            .taitra-skyline { -webkit-mask-image: linear-gradient(to top, rgba(0,0,0,0) 0%, rgba(0,0,0,1) 50%); mask-image: linear-gradient(to top, rgba(0,0,0,0) 0%, rgba(0,0,0,1) 50%); }
+        }
+        @media (max-width: 600px) { .vendor-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+
+    <!-- 絕對不破圖：芝加哥天際線背景底圖 -->
+    <div class="skyline-bg"></div>
+
+    <!-- 頂部毛玻璃導覽列 -->
+    <nav class="glass-nav">
+        <a href="#home" class="nav-logo">IMTS 2026</a>
+        <div class="nav-links">
+            <a href="#about">About</a>
+            <!-- 下拉選單區塊 -->
+            <div class="dropdown">
+                <a href="#advanced-machine-tools" class="dropbtn">Exhibitors <i class="fa-solid fa-angle-down"></i></a>
+                <div class="dropdown-content">
+                    <a href="#advanced-machine-tools">Advanced Machine Tools</a>
+                    <a href="#precision-components">Precision Components & Solutions</a>
+                </div>
+            </div>
+            <a href="#venue">Venue</a>
+            <a href="#taitra">TAITRA</a>
+        </div>
+    </nav>
+
+    <!-- Hero Banner -->
+    <header class="hero-banner" id="home">
+        <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1920&q=80" alt="IMTS Exhibition Theme">
+        <div class="hero-content">
+            <h1>IMTS 2026</h1>
+            <p>International Manufacturing Technology Show</p>
+        </div>
+    </header>
+
+    <div class="container">
+        
+        <!-- ==========================================
+             關於展覽 (About IMTS)
+        =========================================== -->
+        <section id="about">
+            <h2 class="section-title">About IMTS 2026</h2>
+            <div class="info-panel">
+                <p><strong>IMTS (International Manufacturing Technology Show)</strong> is North America’s largest manufacturing technology trade show, bringing together global industry leaders to showcase innovations in automation, digital manufacturing, and advanced production technologies.</p>
+                <a href="#advanced-machine-tools" class="btn-primary"><i class="fa-solid fa-users"></i> Explore Exhibitors</a>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             分類一: Advanced Machine Tools
+        =========================================== -->
+        <section id="advanced-machine-tools">
+            <h2 class="section-title">Advanced Machine Tools</h2>
+            <div class="vendor-grid">
+
+                <!-- 1. AXISCO PRECISION -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="company-name">AXISCO</h2>
+                        <p class="company-suffix">PRECISION MACHINERY CO., LTD.</p>
+                    </div>
+                    <div class="card-img-container">
+                        <img src="https://images.unsplash.com/photo-1537462715879-360eeb61a0ad?auto=format&fit=crop&w=600&q=80" alt="Axisco Machine" class="card-img">
+                    </div>
+                    <div class="card-body">
+                        <h3 class="product-title">Automated Broaching Systems Integration</h3>
+                    </div>
+                    <div class="card-footer">
+                        <div class="footer-left"><span class="footer-label">Building</span><span class="footer-value">North Level 3</span></div>
+                        <div class="footer-mid"><span class="footer-label">Booth</span><span class="footer-value">236834</span></div>
+                        <div class="footer-right"><a href="http://www.twaxisco.com" target="_blank" class="view-btn"><i class="fa-solid fa-arrow-right-long"></i></a></div>
+                    </div>
+                </div>
+
+                <!-- 2. BIG STONE MACHINERY -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="company-name">BIG STONE</h2>
+                        <p class="company-suffix">MACHINERY CO., LTD.</p>
+                    </div>
+                    <div class="card-img-container">
+                        <img src="https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=600&q=80" alt="CNC Drilling Machine" class="card-img">
+                    </div>
+                    <div class="card-body">
+                        <h3 class="product-title">4 Axis CNC Drilling Machine for Structural H Beam</h3>
+                    </div>
+                    <div class="card-footer">
+                        <div class="footer-left"><span class="footer-label">Building</span><span class="footer-value">North Level 3</span></div>
+                        <div class="footer-mid"><span class="footer-label">Booth</span><span class="footer-value">236834</span></div>
+                        <div class="footer-right"><a href="http://www.bigstone.com.tw" target="_blank" class="view-btn"><i class="fa-solid fa-arrow-right-long"></i></a></div>
+                    </div>
+                </div>
+
+                <!-- 3. JIUH-YEH PRECISION -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="company-name">JIUH-YEH</h2>
+                        <p class="company-suffix">PRECISION MACHINERY CO., LTD.</p>
+                    </div>
+                    <div class="card-img-container">
+                        <img src="https://images.unsplash.com/photo-1580983546514-61c0bd103bd9?auto=format&fit=crop&w=600&q=80" alt="Metal Milling Machine" class="card-img">
+                    </div>
+                    <div class="card-body">
+                        <h3 class="product-title">Heavy Duty CNC Metal Milling Machine</h3>
+                    </div>
+                    <div class="card-footer">
+                        <div class="footer-left"><span class="footer-label">Building</span><span class="footer-value">North Level 3</span></div>
+                        <div class="footer-mid"><span class="footer-label">Booth</span><span class="footer-value">236834</span></div>
+                        <div class="footer-right"><a href="http://www.jiuhyeh.com" target="_blank" class="view-btn"><i class="fa-solid fa-arrow-right-long"></i></a></div>
+                    </div>
+                </div>
+
+                <!-- 4. KAO MING MACHINERY -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="company-name">KAO MING</h2>
+                        <p class="company-suffix">MACHINERY INDUSTRIAL CO., LTD.</p>
+                    </div>
+                    <div class="card-img-container">
+                        <img src="https://images.unsplash.com/photo-1563770660941-20978e870e26?auto=format&fit=crop&w=600&q=80" alt="Machine Tools" class="card-img">
+                    </div>
+                    <div class="card-body">
+                        <h3 class="product-title">High-End Precision Machine Tools Series</h3>
+                    </div>
+                    <div class="card-footer">
+                        <div class="footer-left"><span class="footer-label">Building</span><span class="footer-value">North Level 3</span></div>
+                        <div class="footer-mid"><span class="footer-label">Booth</span><span class="footer-value">236834</span></div>
+                        <div class="footer-right"><a href="http://www.kaoming.com" target="_blank" class="view-btn"><i class="fa-solid fa-arrow-right-long"></i></a></div>
+                    </div>
+                </div>
+
+                <!-- 5. OSCAR E.D.M. -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="company-name">OSCAR E.D.M.</h2>
+                        <p class="company-suffix">COMPANY LTD.</p>
+                    </div>
+                    <div class="card-img-container">
+                        <img src="https://images.unsplash.com/photo-1621905252507-b35492cc74b4?auto=format&fit=crop&w=600&q=80" alt="EDM Systems" class="card-img">
+                    </div>
+                    <div class="card-body">
+                        <h3 class="product-title">OSCARFMS Flexible Manufacturing System & CNC EDM</h3>
+                    </div>
+                    <div class="card-footer">
+                        <div class="footer-left"><span class="footer-label">Building</span><span class="footer-value">North Level 3</span></div>
+                        <div class="footer-mid"><span class="footer-label">Booth</span><span class="footer-value">236834</span></div>
+                        <div class="footer-right"><a href="http://www.oscaredm.com" target="_blank" class="view-btn"><i class="fa-solid fa-arrow-right-long"></i></a></div>
+                    </div>
+                </div>
+
+                <!-- 6. PAO FONG INDUSTRY -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="company-name">PAO FONG</h2>
+                        <p class="company-suffix">INDUSTRY CO., LTD.</p>
+                    </div>
+                    <div class="card-img-container">
+                        <img src="https://images.unsplash.com/photo-1613665813446-82a78c468a1d?auto=format&fit=crop&w=600&q=80" alt="Industry Solution" class="card-img">
+                    </div>
+                    <div class="card-body">
+                        <h3 class="product-title">High Speed Vertical Machining Center</h3>
+                    </div>
+                    <div class="card-footer">
+                        <div class="footer-left"><span class="footer-label">Building</span><span class="footer-value">North Level 3</span></div>
+                        <div class="footer-mid"><span class="footer-label">Booth</span><span class="footer-value">236834</span></div>
+                        <div class="footer-right"><a href="http://www.paofong.com.tw" target="_blank" class="view-btn"><i class="fa-solid fa-arrow-right-long"></i></a></div>
+                    </div>
+                </div>
+
+                <!-- 7. TOA DR ENTERPRISE -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="company-name">TOA DR</h2>
+                        <p class="company-suffix">ENTERPRISE CO., LTD.</p>
+                    </div>
+                    <div class="card-img-container">
+                        <img src="https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?auto=format&fit=crop&w=600&q=80" alt="Manufacturing Solutions" class="card-img">
+                    </div>
+                    <div class="card-body">
+                        <h3 class="product-title">Advanced Manufacturing Processing Solutions</h3>
+                    </div>
+                    <div class="card-footer">
+                        <div class="footer-left"><span class="footer-label">Building</span><span class="footer-value">North Level 3</span></div>
+                        <div class="footer-mid"><span class="footer-label">Booth</span><span class="footer-value">236834</span></div>
+                        <div class="footer-right"><a href="https://toadr.en.taiwantrade.com" target="_blank" class="view-btn"><i class="fa-solid fa-arrow-right-long"></i></a></div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- 🌟 View More 按鈕 (Advanced Machine Tools) -->
+            <div class="view-more-container">
+                <a href="advanced-machine-tools.html" class="btn-secondary">
+                    View More Exhibitors <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             分類二: Precision Components 
+        =========================================== -->
+        <section id="precision-components">
+            <h2 class="section-title">Precision Components & Solutions</h2>
+            <div class="vendor-grid">
+
+                <!-- 1. BRIGHT JING CHIN -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="company-name">BRIGHT JING CHIN</h2>
+                        <p class="company-suffix">MACHINERY CO., LTD.</p>
+                    </div>
+                    <div class="card-img-container">
+                        <img src="https://images.unsplash.com/photo-1530124566582-a618bc2615dc?auto=format&fit=crop&w=600&q=80" alt="Hardware Parts" class="card-img">
+                    </div>
+                    <div class="card-body">
+                        <h3 class="product-title">Precision Hardware & Fastening Elements</h3>
+                    </div>
+                    <div class="card-footer">
+                        <div class="footer-left"><span class="footer-label">Building</span><span class="footer-value">North Level 3</span></div>
+                        <div class="footer-mid"><span class="footer-label">Booth</span><span class="footer-value">236834</span></div>
+                        <div class="footer-right"><a href="http://www.bmgroup.com.tw" target="_blank" class="view-btn"><i class="fa-solid fa-arrow-right-long"></i></a></div>
+                    </div>
+                </div>
+
+                <!-- 2. EANG LIAN CORPORATION -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="company-name">EANG LIAN</h2>
+                        <p class="company-suffix">CORPORATION</p>
+                    </div>
+                    <div class="card-img-container">
+                        <img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=600&q=80" alt="Industrial Brushes" class="card-img">
+                    </div>
+                    <div class="card-body">
+                        <h3 class="product-title">Industrial Brushes and Roller Solutions</h3>
+                    </div>
+                    <div class="card-footer">
+                        <div class="footer-left"><span class="footer-label">Building</span><span class="footer-value">North Level 3</span></div>
+                        <div class="footer-mid"><span class="footer-label">Booth</span><span class="footer-value">236834</span></div>
+                        <div class="footer-right"><a href="http://www.unionbrush.com" target="_blank" class="view-btn"><i class="fa-solid fa-arrow-right-long"></i></a></div>
+                    </div>
+                </div>
+
+                <!-- 3. FLYING RAYS INTERNATIONAL -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="company-name">FLYING RAYS</h2>
+                        <p class="company-suffix">INTERNATIONAL TRADE CO., LTD.</p>
+                    </div>
+                    <div class="card-img-container">
+                        <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=600&q=80" alt="Manufacturing Components" class="card-img">
+                    </div>
+                    <div class="card-body">
+                        <h3 class="product-title">Advanced Core Manufacturing Components</h3>
+                    </div>
+                    <div class="card-footer">
+                        <div class="footer-left"><span class="footer-label">Building</span><span class="footer-value">North Level 3</span></div>
+                        <div class="footer-mid"><span class="footer-label">Booth</span><span class="footer-value">236834</span></div>
+                        <div class="footer-right"><a href="http://www.flying-rays.com" target="_blank" class="view-btn"><i class="fa-solid fa-arrow-right-long"></i></a></div>
+                    </div>
+                </div>
+
+                <!-- 4. SUPER AIR COMPRESSOR -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="company-name">SUPER AIR</h2>
+                        <p class="company-suffix">COMPRESSOR TECHNOLOGY CO., LTD.</p>
+                    </div>
+                    <div class="card-img-container">
+                        <img src="https://images.unsplash.com/photo-1581092162384-8987c1d64718?auto=format&fit=crop&w=600&q=80" alt="Compressor Tech" class="card-img">
+                    </div>
+                    <div class="card-body">
+                        <h3 class="product-title">Industrial Air Compressor Technology</h3>
+                    </div>
+                    <div class="card-footer">
+                        <div class="footer-left"><span class="footer-label">Building</span><span class="footer-value">North Level 3</span></div>
+                        <div class="footer-mid"><span class="footer-label">Booth</span><span class="footer-value">236834</span></div>
+                        <div class="footer-right"><a href="https://www.superairtw.com/" target="_blank" class="view-btn"><i class="fa-solid fa-arrow-right-long"></i></a></div>
+                    </div>
+                </div>
+
+                <!-- 5. THETA PRECISION -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="company-name">THETA</h2>
+                        <p class="company-suffix">PRECISION CO., LTD.</p>
+                    </div>
+                    <div class="card-img-container">
+                        <img src="https://images.unsplash.com/photo-1565814329452-e1efa11c5b89?auto=format&fit=crop&w=600&q=80" alt="Spindle Solutions" class="card-img">
+                    </div>
+                    <div class="card-body">
+                        <h3 class="product-title">High Precision Spindle Components</h3>
+                    </div>
+                    <div class="card-footer">
+                        <div class="footer-left"><span class="footer-label">Building</span><span class="footer-value">North Level 3</span></div>
+                        <div class="footer-mid"><span class="footer-label">Booth</span><span class="footer-value">236834</span></div>
+                        <div class="footer-right"><a href="http://www.theta-spindle.com/ch_company.asp" target="_blank" class="view-btn"><i class="fa-solid fa-arrow-right-long"></i></a></div>
+                    </div>
+                </div>
+
+                <!-- 6. TSENSE TECHNOLOGY -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="company-name">TSENSE</h2>
+                        <p class="company-suffix">TECHNOLOGY CO., LTD.</p>
+                    </div>
+                    <div class="card-img-container">
+                        <img src="https://images.unsplash.com/photo-1621905251918-4841cbed14e3?auto=format&fit=crop&w=600&q=80" alt="Sensors" class="card-img">
+                    </div>
+                    <div class="card-body">
+                        <h3 class="product-title">Industrial Sensors & Automation Engineering</h3>
+                    </div>
+                    <div class="card-footer">
+                        <div class="footer-left"><span class="footer-label">Building</span><span class="footer-value">North Level 3</span></div>
+                        <div class="footer-mid"><span class="footer-label">Booth</span><span class="footer-value">236834</span></div>
+                        <div class="footer-right"><a href="https://tsense-tw.com/" target="_blank" class="view-btn"><i class="fa-solid fa-arrow-right-long"></i></a></div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- 🌟 View More 按鈕 (Precision Components) -->
+            <div class="view-more-container">
+                <a href="precision-components.html" class="btn-secondary">
+                    View More Exhibitors <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             🌟 展館與位置 (內嵌 Google Maps)
+        =========================================== -->
+        <section id="venue">
+            <h2 class="section-title">Venue & Location</h2>
+            <div class="info-panel venue-panel">
+                <div class="venue-text">
+                    <i class="fa-solid fa-map-location-dot" style="font-size: 50px; color: var(--sky-main); margin-bottom: 20px;"></i>
+                    <h3 style="font-size: 26px; color: var(--sky-dark); margin: 0 0 10px 0;">McCormick Place, Chicago</h3>
+                    <p style="font-size: 18px; color: var(--text-muted); margin-bottom: 30px;">North Building, Level 3</p>
+                    
+                    <div>
+                        <a href="https://www.mccormickplace.com/" target="_blank" class="btn-primary"><i class="fa-solid fa-building"></i> McCormick Place Official</a>
+                        <a href="https://directory.imts.com/8_0/floorplan/?hallID=23&selectedBooth=booth%7E236834&level=3" target="_blank" class="btn-secondary"><i class="fa-solid fa-map"></i> View Floorplan</a>
+                    </div>
+                </div>
+                <!-- 嵌入 Google Maps -->
+                <div class="venue-map">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2972.1009121703657!2d-87.61868352358897!3d41.84759607124357!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x880e2b8001e3ec99%3A0xc3cf02058fbfae4d!2sMcCormick%20Place!5e0!3m2!1sen!2stw!4v1700000000000!5m2!1sen!2stw" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             🌟 TAITRA 介紹區塊 (精簡文字 + 臺北底圖)
+        =========================================== -->
+        <section id="taitra">
+            <h2 class="section-title">About TAITRA</h2>
+            <div class="info-panel taitra-panel">
+                <!-- 臺北城市建築線稿底圖 -->
+                <div class="taitra-skyline"></div>
+                
+                <div class="taitra-content">
+                    <p><strong>Taiwan External Trade Development Council (TAITRA)</strong> is Taiwan's foremost non-profit trade promoting organization. Sponsored by the government and industry organizations, we assist Taiwan businesses in reinforcing their international competitiveness.</p>
+                    <p style="margin-top: 15px;">With a global network of over 60 overseas branches and 1,300 specialists, TAITRA connects Taiwan's industries with the world, creating a wealth of trade opportunities through effective promotion strategies.</p>
+                    
+                    <div style="margin-top: 25px;">
+                        <a href="https://about.taitra.org.tw/" target="_blank" class="btn-primary"><i class="fa-solid fa-globe"></i> Visit TAITRA Official</a>
+                        <a href="https://www.taiwantrade.com/" target="_blank" class="btn-secondary"><i class="fa-solid fa-store"></i> Explore Taiwantrade</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- ----- 專屬版權頁尾 (Footer) ----- -->
+    <footer class="glass-footer">
+        <p>&copy; 2026 Taiwan Exhibitors at IMTS. All rights reserved. | Empowered by TAITRA</p>
+    </footer>
+
+</body>
+</html>
